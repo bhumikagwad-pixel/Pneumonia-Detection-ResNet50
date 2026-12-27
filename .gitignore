@@ -1,0 +1,12 @@
+kaggle.json
+.env
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+chest_xray/
+*.h5
+*.keras
+runs/
+outputs/
