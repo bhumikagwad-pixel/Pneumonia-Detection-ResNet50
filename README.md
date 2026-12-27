@@ -32,10 +32,39 @@ The notebook creates a stratified validation split from the training folder beca
 └── .gitignore
 ```
 
-## Results and limitations
-No trained weights or measured evaluation results are included yet. Do not present hypothetical metrics as experimental results. Record metrics only after running the notebook.
+## Experimental results
+The notebook's recorded evaluation on the held-out official test set (624 images) produced:
 
-Performance on one public dataset does not establish clinical validity or generalization to other hospitals, scanners, or patient populations. Grad-CAM is not proof of correct model reasoning.
+| Metric | Result |
+|---|---:|
+| Test accuracy | 83.49% |
+| Test AUC | 94.17% |
+| Macro precision | 87.82% |
+| Macro recall | 78.50% |
+| Macro F1-score | 80.43% |
+| Weighted precision | 85.82% |
+| Weighted recall | 83.49% |
+| Weighted F1-score | 82.36% |
+
+### Per-class results
+
+| Class | Precision | Recall | F1-score | Support |
+|---|---:|---:|---:|---:|
+| NORMAL | 95.80% | 58.55% | 72.68% | 234 |
+| PNEUMONIA | 79.83% | 98.46% | 88.17% | 390 |
+
+### Confusion matrix
+Rows are actual classes and columns are predicted classes, ordered NORMAL then PNEUMONIA:
+
+|  | Predicted NORMAL | Predicted PNEUMONIA |
+|---|---:|---:|
+| Actual NORMAL | 137 | 97 |
+| Actual PNEUMONIA | 6 | 384 |
+
+The model identified most pneumonia images in this test set, but its NORMAL-class recall was substantially lower (58.55%). In particular, 97 NORMAL images were classified as PNEUMONIA. Accuracy alone therefore does not describe the model's class-wise performance.
+
+## Limitations
+Performance on one public dataset does not establish clinical validity or generalization to other hospitals, scanners, or patient populations. Grad-CAM is a qualitative visualization, not proof of correct model reasoning. This project is for educational use only and must not guide medical decisions.
 
 ## License
 Add an appropriate project license before redistribution. Dataset terms are governed separately by Kaggle and the dataset provider.
